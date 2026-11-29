@@ -1,53 +1,15 @@
-import React from 'react';
-import { Link } from 'react-scroll';
+import React, { useState } from 'react';
 import './Navigation.css';
-import homeIcon from '../home.png';
-import userIcon from '../user.png';
-import messageIcon from '../contact-mail.png';
-import codeIcon from '../coding.png';
-
-const cors = require('cors');
-
-const Navigation = () => {
-  return (
-    <div className="navigation">
-      <ul className="custom-ul">
-        <li className="list active custom-li">
-          <Link to="home" smooth={true} duration={500}>
-            <span className="icon">
-              <img src={homeIcon} alt="Home" />
-            </span>
-            <span className="text">HOME</span>
-          </Link>
-        </li>
-        <li className="list custom-li">
-          <Link to="profile" smooth={true} duration={500}>
-            <span className="icon">
-              <img src={userIcon} alt="USER" />
-            </span>
-            <span className="text">PROFILE</span>
-          </Link>
-        </li>
-        <li className="list custom-li">
-          <Link to="contactDetails" smooth={true} duration={500}>
-            <span className="icon">
-              <img src={messageIcon} alt="message" />
-            </span>
-            <span className="text">CONTACT</span>
-          </Link>
-        </li>
-        <li className="list custom-li">
-          <Link to="carousel" smooth={true} duration={500}>
-            <span className="icon">
-              <img src={codeIcon} alt="coding" />
-            </span>
-            <span className="text">PROJECT</span>
-          </Link>
-        </li>
-      </ul>
-      <div className="indicator"></div>
+export default function Navigation({name, onDownload}) {
+  const [open, setOpen] = useState(false);
+  return <nav className="portfolio-nav wrap" aria-label="Main navigation">
+    <a href="#home" className="brand"><span>TF</span><span>{name}</span></a>
+    <button type="button" className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="portfolio-menu" onClick={() => setOpen(!open)}>{open ? '✕' : '☰'}</button>
+    <div id="portfolio-menu" className={`nav-links ${open ? 'is-open' : ''}`}>
+      <a href="#work" onClick={() => setOpen(false)}>Work</a>
+      <a href="#profile" onClick={() => setOpen(false)}>About</a>
+      <a href="#contactDetails" onClick={() => setOpen(false)}>Contact</a>
+      <button type="button" className="portfolio-button" onClick={() => {onDownload(); setOpen(false);}}>↓ Download CV</button>
     </div>
-  );
-};
-
-export default Navigation;
+  </nav>;
+}
