@@ -1,16 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import './App.css';
-import myImage from './gth.png';
-import downloadImage from './download.png';
-import CV from './cv frantzi (2).zip';
-import ME from './ME.jpg';
-import SM from './social-media.png';
-import gth from './gth.png';
-import location from './location.png';
-import contact from './customer-service.png';
-import mail from './mail.png';
-import phone from './phone-call.png';
+import CV from './Theodora_Frantzi_CV.pdf';
+import WorkExperience from './Theodora_Frantzi_Work_Experience.pdf';
+// import ME from './ME.jpg';
+import ME from './profile.png'
+import { Carousel } from 'react-bootstrap';
+import Navigation from './components/Navigation';
+import Illustration from './components/Illustration';
 import imPr1 from './imPr1.jpg';
 import imPr2 from './imPr2.jpg';
 import imPr2m from './imPrm2.jpg';
@@ -18,19 +15,40 @@ import imPr3 from './imgPr3.jpg';
 import imPr4 from './imPr4.jpg';
 import imPr5 from './imPr5.jpg';
 import imPr6 from './imPr6.jpg';
-import { Carousel } from 'react-bootstrap';
-import Navigation from './components/Navigation';
 
-const cors = require('cors');
+const workLinks = {
+  web: "https://www.linkedin.com/in/theodora-frantzi",
 
+  design: "https://github.com/FRANTZITHEODORA/HTML-CSS-TEMPLATE",
+
+  frontend: "https://github.com/FRANTZITHEODORA/GitHub-Dashboard",
+
+  backend: "https://github.com/FRANTZITHEODORA/Simple-Video-Game-Management-System-API",
+
+  android: "https://github.com/FRANTZITHEODORA/movieflix-app"
+};
+
+const work = [
+  ['Web & CMS', 'Sitefinity / WordPress / SEO', 'web'],
+  ['UX/UI Design', 'Interface Design / Figma', 'design'],
+  ['Frontend Development', 'React / JavaScript', 'code'],
+  ['Backend Development', 'Node.js / PHP / REST APIs', 'database'],
+  ['Android Development', 'Kotlin / Java', 'android']
+];
+const skillIcon = (category) => {
+  const c = category.toLowerCase();
+  return /android|mobile/.test(c) ? 'android' : /data|firebase|back/.test(c) ? 'database' : /design|ui|ux/.test(c) ? 'design' : /front|program/.test(c) ? 'code' : 'web';
+};
+function Heading({children}) { return <h2 className="section-heading">{children}</h2>; }
 function App() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const API_URL = process.env.NODE_ENV === 'production'
-    ? 'https://backend-repo-production-cb1a.up.railway.app/api/data'
-    : 'http://localhost:8080/api/data';
+  // const API_URL = process.env.NODE_ENV === 'production'
+  //   ? 'https://backend-repo-production-cb1a.up.railway.app/api/data'
+  //   : 'http://localhost:8080/api/data';
+  const API_URL = 'https://backend-repo-production-cb1a.up.railway.app/api/data';
 
   useEffect(() => {
     axios.get(API_URL)
@@ -44,299 +62,299 @@ function App() {
       });
   }, [API_URL]);
 
-  const handleDownload = () => {
-    const link = document.createElement('a');
-    link.href = CV; // Use the ZIP file
-    link.download = 'cv frantzi (1).zip'; // File name for download
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+const handleDownload = () => {
+  const link = document.createElement('a');
+  link.href = CV;
+  link.download = 'Theodora_Frantzi_CV.pdf';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+};
 
-  const MyList = () => {
-    return (
-      <ul>
-        <li>
-          <span>Web developer</span>
-          <small>Two Years of Experience</small>
-        </li>
-        <li>
-          <span>Android Developer</span>
-          <small>Three Years of Experience</small>
-        </li>
-        <li>
-          <span>Wordpress/WooCommerce</span>
-          <small>Two Years of Experience</small>
-        </li>
-      </ul>
-    );
-  };
-
-  if (loading) return <div className="container"><p>Loading...</p></div>;
-  if (error) return <div className="container"><p>Error: {error}</p></div>;
-
+  if (loading) return <div className="portfolio status">Loading...</div>;
+  if (error) return <div className="portfolio status">Error: {error}</div>;
   return (
-    <div>
-      <Navigation />
-   
-    <div className="container mt-5">
-      <h1 className="page-title mb-4">CV made using React</h1>
-      <p className="small-text mb-4">This application uses React for the frontend.</p>
-      <p className="small-text mb-4">It fetches and displays data from an API that I created with Node.js.</p>
-
-      <div className="card-body text-center" style={{ color: 'white', textShadow: '1px 1px 2px black' }}>
-        <h3 style={{ fontWeight: 'bold'}}>{data?.name}</h3>
-        <p className="lead" style={{ fontWeight: 'bolder'}}>{data?.jobTitle}</p>
+    <div className="portfolio">
+      <header className="hero" id="home">
+        <Navigation name={data?.name} onDownload={handleDownload} />
+        <div className="hero-inner wrap">
+          <div className="hero-copy">
+            <h1>{data?.name}</h1>
+            <p className="job-title">{data?.jobTitle}</p>
+            <a className="portfolio-button" href="#work">View my work <span>→</span></a>
+          </div>
+          <img className="portrait" src={ME} alt={data?.name} />
         </div>
-        <section id="home">
-      {/* Button for downloading ZIP */}
-      <div className="text-end mb-3">
-        <button className="btn" onClick={handleDownload}>
-          <img src={downloadImage} width={24} alt="Download" />
-        </button>
-        <small className="d-block mt-1">Download my CV</small>
-      </div>
+      </header>
+      <main className="wrap">
+        <section id="work">
+  <Heading>Selected work</Heading>
+
+  <div className="work-grid">
+    {work.map(([title, subtitle, kind]) => {
+
+      const linkKey =
+        kind === 'code' ? 'frontend' :
+        kind === 'database' ? 'backend' :
+        kind;
+
+      const link = workLinks[linkKey];
+
+      const Card = link ? 'a' : 'article';
+
+      return (
+        <Card
+          className="work-card tile"
+          key={kind}
+          {...(link ? {
+            href: link,
+            target: "_blank",
+            rel: "noopener noreferrer"
+          } : {})}
+        >
+          <Illustration kind={kind} />
+
+          <div className="tile-copy">
+            <div>
+              <h3>{title}</h3>
+              <p>{subtitle}</p>
+            </div>
+
+            {link && (
+              <span aria-hidden="true">→</span>
+            )}
+          </div>
+        </Card>
+      );
+    })}
+  </div>
 </section>
-      <div className="card custom-card equal-height-card" style={{ color: 'black', backgroundColor: 'black' }}>
-  <div className="row mb-3">
-    <div className="col-md-6 offset-md-3 d-flex align-items-center flex-column flex-md-row">
-      
-      {/* MyList component on the left */}
-      <div className="mb-3 profile-container" style={{ marginRight: '50px', flex: '0 0 auto' }}>
-        <MyList />
+<section id="profile">
+
+  <Heading>About Me</Heading>
+
+  <div className="about-layout">
+
+    <div className="about-intro">
+
+      <span className="about-eyebrow">
+        A LITTLE ABOUT ME
+      </span>
+
+      <h3>Curiosity meets technology.</h3>
+
+      <p>
+        I am a Website Administrator and Software
+        Developer with a background in web and
+        native Android development.
+      </p>
+
+      <p>
+        My interests extend across frontend and backend
+        development, REST APIs, data management,
+        AI integrations and workflow automation.
+        I enjoy building practical digital solutions
+        and understanding how technology works
+        behind the scenes.
+      </p>
+
+      <p>
+        I am currently expanding my knowledge in
+        Data Science and Artificial Intelligence,
+        combining professional experience with
+        academic studies and personal projects.
+      </p>
+
+    </div>
+
+    <div className="career-panel">
+
+      <h3>Professional Journey</h3>
+
+      <div className="career-item">
+
+        <span className="career-date">
+          MAY 2025 — PRESENT
+        </span>
+
+        <h4>ALUMIL</h4>
+
+        <p className="career-role">
+          Website Administrator
+        </p>
+
+        <p className="career-technologies">
+          Sitefinity · WordPress · SEO · Accessibility
+          · API Integrations
+        </p>
+
       </div>
-   
-      {/* Profile Image */}
-      <div className="card-c mb-3" 
-           style={{
-             backgroundImage: `url(${ME})`, 
-             backgroundSize: 'cover', 
-             backgroundPosition: 'center', 
-             height: '500px', 
-             borderRadius: '50px 50px 0 50px',
-             flex: '1 1 auto',
-             boxShadow: '0 0 10px rgba(0, 0, 0, 0.5)' // Added shadow for depth
-           }}>
+
+      <div className="career-item">
+
+        <span className="career-date">
+          DEC 2022 — NOV 2023
+        </span>
+
+        <h4>3PI Information Systems</h4>
+
+        <p className="career-role">
+          Android Developer
+        </p>
+
+        <p className="career-technologies">
+          Kotlin · Java · Android SDK · REST APIs
+        </p>
+
       </div>
 
     </div>
+
   </div>
-</div>
 
-      {/* Diploma and Studies Cards (side by side) */}
-      <div className="row mb-3">
-        <div className="col-md-6">
-          <div className="card custom-card equal-height-card">
-            <div className="card-body">
-              <h5 className="card-title">Diploma</h5>
-              <p className="card-text">{data.diploma}</p>
-            </div>
-          </div>
-        </div>
-        <div className="col-md-6">
-          <div className="card custom-card equal-height-card">
-            <div className="card-body">
-              <h5 className="card-title">Studies</h5>
-              {data.studies.map((study, index) => (
-                <p key={index}><strong>{study.degree}</strong> - {study.institution}</p>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-   
+  <div className="experience-grid">
 
-      {/* Skills divided into 3 columns */}
-      <div className="row mb-3">
-        {Object.keys(data.skills).map((category, index) => (
-          <div className="col-md-4" key={index}>
-            <div className="card custom-card skill-card equal-height-card">
-              <div className="card-body">
-                <h6 className="card-subtitle mb-2 text-muted">{category}</h6>
-                <ul className="list-unstyled">
-                  {data.skills[category].map((skill, i) => (
-                    <li key={i}>{skill}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        ))}
+    {[
+      ['04', 'Web Development'],
+      ['04', 'Android Development'],
+      ['02', 'WordPress / WooCommerce']
+    ].map(([years, title]) => (
+
+      <div className="experience" key={title}>
+
+        <div className="experience-number">
+          {years} <span>YEARS</span>
+        </div>
+
+        <strong>{title}</strong>
+
       </div>
 
-      <section id="profile">
-      {/* About Me section */}
-      <div className="card mb-3 custom-card equal-height-card">
-        <div className="card-body">
-          <h5 className="card-title">About Me</h5>
-          <p className="card-text">{data.bio}</p>
-        </div>
-      </div>
-      </section>
+    ))}
 
-      {/* GitHub and LinkedIn Card */}
-      <div className="card mb-3 custom-card equal-height-card">
-        <div className="card-body">
-          <h5 className="card-title">Social Links</h5>
-          <div className="social-buttons">
-                <button
-                  onClick={() => window.open(data.github, "_blank")}
-                  className="social-button"
-                >
-                  <img width="60" height="60" src={gth} alt="github" />
-                </button>
-               
-                <button
-                  onClick={() => window.open(data.linkedin, "_blank")}
-                  className="social-button"
-                >
-                  <img src="https://img.icons8.com/nolan/64/linkedin.png" alt="linkedin" />
-                </button>
-              </div>
-          <div className="skill-card">
-            <div className="social-image-container">
-              <img src={SM} alt="Social Image" className="social-image" />
-             
-            </div>
-          </div>
-        </div>
-      </div>
+  </div>
 
-        <section id="contactDetails">
-      {/* Contact Information Card */}
-      <div className="card mb-3 custom-card equal-height-card">
-        <div className="card-body">
-          <h5 className="card-title">Contact Information</h5>
-          <div className="contact-info-container">
-            <div className="info-item">
-              <img src={mail} alt="Email Icon" className="small-social-image" />
-              <strong>Email:</strong> <span>{data.email}</span>
-            </div>
-            <div className="info-item">
-              <img src={phone} alt="Phone Icon" className="small-social-image" />
-              <strong>Phone:</strong> <span>{data.phone}</span>
-            </div>
-            <div className="info-item">
-              <img src={location} alt="Location Icon" className="small-social-image" />
-              <strong>Location:</strong> <span>{data.location}</span>
-            </div>
-            <img src={contact} alt="Contact Image" className="contact-image" />
-          </div>
-        </div>
-      </div>
-    </section>
-{/* Carousel Card with Custom Images */}
-<div className="card mb-3 custom-card">
-  <div className="card-body">
-    <h5 className="card-title">Image Gallery</h5>
-    <div className="content-wrapper d-flex flex-column flex-md-row">
-      {/* Left - Carousel */}
-      <div className="phone-frame flex-grow-1">
-        <div className="screen">
-          <Carousel>
-            <Carousel.Item>
-              <img
-                className="d-block w-100 carousel-image"
-                src={imPr1}
-                alt="Image 1"
-              />
-              <Carousel.Caption>
-                <p>This is the caption for Image 1.</p>
-              </Carousel.Caption>
-            </Carousel.Item>
-            <Carousel.Item>
-              <img
-                className="d-block w-100 carousel-image"
-                src={imPr2}
-                alt="Image 2"
-              />
-              <Carousel.Caption>
-                <p>This is the caption for Image 2.</p>
-              </Carousel.Caption>
-            </Carousel.Item>
-            <Carousel.Item>
-              <img
-                className="d-block w-100 carousel-image"
-                src={imPr2m}
-                alt="Image 3"
-              />
-              <Carousel.Caption>
-                <p>This is the caption for Image 3.</p>
-              </Carousel.Caption>
-            </Carousel.Item>
-            <Carousel.Item>
-              <img
-                className="d-block w-100 carousel-image"
-                src={imPr3}
-                alt="Image 4"
-              />
-              <Carousel.Caption>
-                <p>This is the caption for Image 4.</p>
-              </Carousel.Caption>
-            </Carousel.Item>
-            <Carousel.Item>
-              <img
-                className="d-block w-100 carousel-image"
-                src={imPr4}
-                alt="Image 5"
-              />
-              <Carousel.Caption>
-                <p>This is the caption for Image 5.</p>
-              </Carousel.Caption>
-            </Carousel.Item>
-            <Carousel.Item>
-              <img
-                className="d-block w-100 carousel-image"
-                src={imPr5}
-                alt="Image 6"
-              />
-              <Carousel.Caption>
-                <p>This is the caption for Image 6.</p>
-              </Carousel.Caption>
-            </Carousel.Item>
-            <Carousel.Item>
-              <img
-                className="d-block w-100 carousel-image"
-                src={imPr6}
-                alt="Image 7"
-              />
-              <Carousel.Caption>
-                <p>This is the caption for Image 7.</p>
-              </Carousel.Caption>
-            </Carousel.Item>
-          </Carousel>
-        </div>
-      </div>
+  <div className="additional-experience">
 
-      {/* Right - Description Text */}
-      <div className="description-text" style={{ marginTop: '30px' }}>
-        <h5 className="card-title">Code Link</h5>
-        <div className="card mb-3 custom-card" style={{ margin: '20px' }}>
-          <div className="d-flex justify-content-start">
-            <button
-              onClick={() => window.open(data.codeLink, "_blank")}
-              className="custom-button"
-            >
-              Go to Code
-            </button>
-            <span className="ml-2" style={{ margin: '10px' }}>
-              YOU CAN CHECK <p>THE SOURCE CODE FROM GITHUB</p>
-            </span>
+    <div className="additional-experience-copy">
+
+      <h3>Beyond Technology</h3>
+
+      <p>
+        Additional professional experience
+        outside the technology sector.
+      </p>
+
+    </div>
+
+    <a
+      className="portfolio-button"
+      href={WorkExperience}
+      download="Theodora_Frantzi_Work_Experience.pdf"
+    >
+      ↓ Download Work Experience
+    </a>
+
+  </div>
+
+</section>
+        <section id="skills">
+          <Heading>Skills</Heading>
+          <div className="skills-grid">
+            {Object.keys(data.skills).map((category, index) => (
+              <article className="tile skill-tile" key={index}>
+                <Illustration kind={skillIcon(category)} />
+                <div className="tile-copy"><div><h3>{category}</h3><ul>{data.skills[category].map((skill, i) => <li key={i}>{skill}</li>)}</ul></div></div>
+              </article>
+            ))}
           </div>
+        </section>
+       <section id="studies">
+
+  <Heading>Studies</Heading>
+
+  <div className="studies-grid">
+
+    <article className="study tile">
+      <Illustration kind="study" />
+      <div>
+        <h3>Hellenic Open University</h3>
+        <p>Computer Science</p>
+        <span className="study-year">
+          Second Year · In Progress
+        </span>
+      </div>
+    </article>
+
+    <article className="study tile">
+      <Illustration kind="study" />
+      <div>
+        <h3>Metropolitan College</h3>
+        <p>Data Science & Artificial Intelligence</p>
+        <span className="study-year">
+          First Year · In Progress
+        </span>
+      </div>
+    </article>
+
+    {data.studies.map((study, index) => (
+      <article className="study tile" key={index}>
+        <Illustration kind="study" />
+        <div>
+          <h3>{study.institution}</h3>
+          <p>{study.degree}</p>
         </div>
-        <p style={{ margin: '20px' }}>
-          Next to this, you can see a sample of my work. It is an application I developed using <span className="highlight">Android Studio</span> and <span className="highlight">Kotlin</span>. 
+      </article>
+    ))}
+
+  </div>
+
+</section>
+        <section id="carousel">
+          <Heading>Featured Project</Heading>
+          <div className="project-detail">
+            <Carousel className="project-carousel">
+              {[imPr1, imPr2, imPr2m, imPr3, imPr4, imPr5, imPr6].map((src, i) => <Carousel.Item key={i}><img src={src} alt={`Image ${i+1}`} className="carousel-image"/><Carousel.Caption><p>This is the caption for Image {i+1}.</p></Carousel.Caption></Carousel.Item>)}
+            </Carousel>
+            <div className="project-description"><h3>Rental Property Application</h3>
+
+<p>
+    A native Android application designed for browsing
+    and publishing rental property listings, developed
+    using Kotlin and Android Studio.
+</p>
+
+<p>
+    The application uses Firebase to manage data and
+    allows registered users to create and publish
+    their own property listings.
+</p>
+
+<p>
+    This project demonstrates my experience in mobile
+    application development, data integration and
+    building functional user interfaces.
+</p>
+
+<div className="project-technologies">
+    <span>Kotlin</span>
+    <span>Android Studio</span>
+    <span>Firebase</span>
+    <span>Android SDK</span>
+</div><p>          Next to this, you can see a sample of my work. It is an application I developed using <span className="highlight">Android Studio</span> and <span className="highlight">Kotlin</span>. 
           To fetch the data, I used <span className="highlight">Firebase Console</span>. As you can see from the screenshots, it is a fully functional application 
           that hosts rental property listings, allowing registered users to upload their own listings. Of course, before moving 
-          to production, the app would need to be enriched with more functionality and an even more refined <span className="highlight">UI</span>.
-        </p>
-      </div>
+          to production, the app would need to be enriched with more functionality and an even more refined <span className="highlight">UI</span>.</p><a className="portfolio-button" href={data.codeLink} target="_blank" rel="noopener noreferrer">View source code ↗</a></div>
+          </div>
+        </section>
+      </main>
+      <footer id="contactDetails" className="contact-footer">
+        <div className="wrap">
+          <div className="footer-top"><h2>Let’s connect</h2><a className="portfolio-button" href={`mailto:${data.email}`}>Get in touch →</a></div>
+          <div className="footer-details"><div><h3>{data.name}</h3><p>Email: {data.email}</p><p>Phone: {data.phone}</p><p>Location: {data.location}</p></div><div className="social-links"><a href={data.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={data.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
+        </div>
+      </footer>
     </div>
-  </div>
-</div>
-</div>
-</div>
   );
 }
-
 export default App;
