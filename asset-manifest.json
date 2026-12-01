@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/frontend-repo/static/css/main.19f2e3f6.css",
-    "main.js": "/frontend-repo/static/js/main.542fbcea.js",
+    "main.js": "/frontend-repo/static/js/main.9783b405.js",
     "static/js/462.67adf648.chunk.js": "/frontend-repo/static/js/462.67adf648.chunk.js",
     "static/media/profile.png": "/frontend-repo/static/media/profile.efb96945c8a1c12b94b2.png",
     "static/media/imPr1.jpg": "/frontend-repo/static/media/imPr1.d152ac8a45c207cd2250.jpg",
@@ -15,11 +15,11 @@
     "static/media/Theodora_Frantzi_Work_Experience.pdf": "/frontend-repo/static/media/Theodora_Frantzi_Work_Experience.d2369d1b37477beb1464.pdf",
     "index.html": "/frontend-repo/index.html",
     "main.19f2e3f6.css.map": "/frontend-repo/static/css/main.19f2e3f6.css.map",
-    "main.542fbcea.js.map": "/frontend-repo/static/js/main.542fbcea.js.map",
+    "main.9783b405.js.map": "/frontend-repo/static/js/main.9783b405.js.map",
     "462.67adf648.chunk.js.map": "/frontend-repo/static/js/462.67adf648.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.19f2e3f6.css",
-    "static/js/main.542fbcea.js"
+    "static/js/main.9783b405.js"
   ]
 }
