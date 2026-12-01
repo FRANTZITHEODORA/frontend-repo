@@ -184,8 +184,8 @@ const handleDownload = () => {
         </p>
 
         <p className="career-technologies">
-          Sitefinity · WordPress · SEO · Accessibility
-          · API Integrations
+          Sitefinity · WordPress · SEO
+          · UX UI
         </p>
 
       </div>
